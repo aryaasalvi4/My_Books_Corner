@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Book List</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff7f5; color: #493b3b; max-width: 500px; margin: 60px auto; padding: 20px; }
+    h1 { color: #b86f7d; }
+    input, button { padding: 11px; border: 1px solid #e5c8ce; border-radius: 8px; font-size: 15px; }
+    input { width: 65%; }
+    button { background: #d995a2; color: white; border: none; cursor: pointer; }
+    li { background: white; margin: 10px 0; padding: 12px; border-radius: 8px; list-style: none; }
+    ul { padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>My Bookshelf</h1>
+  <p>Enter a book name to add it to your list.</p>
+  <input id="bookName" type="text" placeholder="Enter book name">
+  <button onclick="addBook()">Add book</button>
+  <ul id="bookList"></ul>
+
+  <script>
+    let books = JSON.parse(localStorage.getItem("myBooks")) || [];
+
+    function displayBooks() {
+      const bookList = document.getElementById("bookList");
+      bookList.innerHTML = "";
+      books.forEach(function(book) {
+        const li = document.createElement("li");
+        li.textContent = book;
+        bookList.appendChild(li);
+      });
+    }
+
+    function addBook() {
+      const input = document.getElementById("bookName");
+      const book = input.value.trim();
+      if (book === "") return;
+
+      books.push(book);
+      localStorage.setItem("myBooks", JSON.stringify(books));
+      input.value = "";
+      displayBooks();
+    }
+
+    displayBooks();
+  </script>
+</body>
+</html>
