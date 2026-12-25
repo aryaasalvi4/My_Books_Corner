@@ -5,13 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Book List</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #fff7f5; color: #493b3b; max-width: 500px; margin: 60px auto; padding: 20px; }
-    h1 { color: #b86f7d; }
-    input, button { padding: 11px; border: 1px solid #e5c8ce; border-radius: 8px; font-size: 15px; }
-    input { width: 65%; }
-    button { background: #d995a2; color: white; border: none; cursor: pointer; }
-    li { background: white; margin: 10px 0; padding: 12px; border-radius: 8px; list-style: none; }
-    ul { padding: 0; }
+    body { font-family: Arial, sans-serif; 
+      background: #fff7f5; 
+      color: #493b3b; 
+      max-width: 500px; 
+      margin: 60px auto; 
+      padding: 20px; }
+    h1 { 
+      color: #b86f7d; }
+    input, button { 
+      padding: 11px; 
+      border: 1px solid #e5c8ce; 
+      border-radius: 8px; 
+      font-size: 15px; }
+    input { 
+      width: 65%; }
+    button { 
+      background: #d995a2; 
+      color: white; 
+      border: none; 
+      cursor: pointer; }
+    li { 
+      background: white; 
+      margin: 10px 0; 
+      padding: 12px; 
+      border-radius: 8px; 
+      list-style: none; }
+    ul { 
+      padding: 0; }
+    select {
+      padding: 11px; 
+      border: 1px solid #e5c8ce; 
+      border-radius: 8px; 
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
@@ -19,32 +46,69 @@
   <p>Enter a book name to add it to your list.</p>
   <input id="bookName" type="text" placeholder="Enter book name">
   <button onclick="addBook()">Add book</button>
+  <br>
+  <select id="genre">
+    <option value="">Select Genre</option>
+    <option value="Romance">Romance</option>
+    <option value="Fantasy">Fantasy</option>
+    <option value="Mystery">Mystery</option>
+    <option value="Horror">Horror</option>
+    <option value="Thriller">Thriller</option>
+    <option value="SciFi">Sci-Fi</option>
+    <option value="Historical">Historical</option>
+    <option value="Contemporary">Contemporary</option>
+    <option value="Adventure">Adventure</option>
+</select>
   <ul id="bookList"></ul>
 
   <script>
     let books = JSON.parse(localStorage.getItem("myBooks")) || [];
-
-    function displayBooks() {
-      const bookList = document.getElementById("bookList");
-      bookList.innerHTML = "";
-      books.forEach(function(book) {
-        const li = document.createElement("li");
-        li.textContent = book;
-        bookList.appendChild(li);
-      });
-    }
+    const genreColours = {
+    Romance: "pink",
+    Fantasy: "purple",
+    Mystery: "blue",
+    Horror: "grey",
+    Thriller: "cyan",
+    SciFi: "green",
+    Historical: "brown",
+    Contemporary: "red",
+    Adventure: "orange"
+};
 
     function addBook() {
-      const input = document.getElementById("bookName");
-      const book = input.value.trim();
-      if (book === "") return;
+    const input = document.getElementById("bookName");
+    const book = input.value.trim();
 
-      books.push(book);
-      localStorage.setItem("myBooks", JSON.stringify(books));
-      input.value = "";
-      displayBooks();
-    }
+    const genre = document.getElementById("genre").value;
 
+    if (book === "" || genre === "") return;
+
+    const newBook = {
+        name: book,
+        genre: genre
+    };
+
+    books.push(newBook);
+
+    localStorage.setItem("myBooks", JSON.stringify(books));
+
+    input.value = "";
+    displayBooks();
+}
+    function displayBooks() {
+    const bookList = document.getElementById("bookList");
+    bookList.innerHTML = "";
+
+    books.forEach(function(book) {
+        const li = document.createElement("li");
+
+        li.textContent = book.name + " - " + book.genre;
+
+        li.style.backgroundColor = genreColours[book.genre];
+
+        bookList.appendChild(li);
+    });
+}
     displayBooks();
   </script>
 </body>
