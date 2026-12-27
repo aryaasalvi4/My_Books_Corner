@@ -4,49 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Book List</title>
+
   <style>
-    body { font-family: Arial, sans-serif; 
-      background: #fff7f5; 
-      color: #493b3b; 
-      max-width: 500px; 
-      margin: 60px auto; 
-      padding: 20px; }
-    h1 { 
-      color: #b86f7d; }
-    input, button { 
-      padding: 11px; 
-      border: 1px solid #e5c8ce; 
-      border-radius: 8px; 
-      font-size: 15px; }
-    input { 
-      width: 65%; }
-    button { 
-      background: #d995a2; 
-      color: white; 
-      border: none; 
-      cursor: pointer; }
-    li { 
-      background: white; 
-      margin: 10px 0; 
-      padding: 12px; 
-      border-radius: 8px; 
-      list-style: none; }
-    ul { 
-      padding: 0; }
-    select {
-      padding: 11px; 
-      border: 1px solid #e5c8ce; 
-      border-radius: 8px; 
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff7f5;
+      color: #493b3b;
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #b86f7d;
+    }
+
+    input, button, select {
+      padding: 11px;
+      border: 1px solid #e5c8ce;
+      border-radius: 8px;
       font-size: 15px;
+    }
+
+    input {
+      width: 65%;
+    }
+
+    button {
+      background: #d995a2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    select {
+      margin-top: 10px;
+    }
+
+    .shelves {
+      display: flex;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .column {
+      flex: 1;
+      min-width: 0;
+      background: white;
+      padding: 15px;
+      border: 1px solid #e5c8ce;
+      border-radius: 10px;
+      min-height: 200px;
+    }
+
+    .column h2 {
+      text-align: center;
+      color: #b86f7d;
+    }
+
+    ul {
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      list-style: none;
+      color: white;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
+
 <body>
+
   <h1>My Bookshelf</h1>
   <p>Enter a book name to add it to your list.</p>
+
   <input id="bookName" type="text" placeholder="Enter book name">
-  <button onclick="addBook()">Add book</button>
+
   <br>
+
   <select id="genre">
     <option value="">Select Genre</option>
     <option value="Romance">Romance</option>
@@ -58,58 +97,107 @@
     <option value="Historical">Historical</option>
     <option value="Contemporary">Contemporary</option>
     <option value="Adventure">Adventure</option>
-</select>
-  <ul id="bookList"></ul>
+  </select>
+
+  <select id="status">
+    <option value="">Select Status</option>
+    <option value="TBR">TBR</option>
+    <option value="Read">Read</option>
+    <option value="DNF">DNF</option>
+  </select>
+
+  <button onclick="addBook()">Add book</button>
+
+  <div class="shelves">
+
+    <div class="column">
+      <h2>TBR</h2>
+      <ul id="tbrList"></ul>
+    </div>
+
+    <div class="column">
+      <h2>Read</h2>
+      <ul id="readList"></ul>
+    </div>
+
+    <div class="column">
+      <h2>DNF</h2>
+      <ul id="dnfList"></ul>
+    </div>
+
+  </div>
 
   <script>
     let books = JSON.parse(localStorage.getItem("myBooks")) || [];
+
     const genreColours = {
-    Romance: "pink",
-    Fantasy: "purple",
-    Mystery: "blue",
-    Horror: "grey",
-    Thriller: "cyan",
-    SciFi: "green",
-    Historical: "brown",
-    Contemporary: "red",
-    Adventure: "orange"
-};
-
-    function addBook() {
-    const input = document.getElementById("bookName");
-    const book = input.value.trim();
-
-    const genre = document.getElementById("genre").value;
-
-    if (book === "" || genre === "") return;
-
-    const newBook = {
-        name: book,
-        genre: genre
+      Romance: "pink",
+      Fantasy: "purple",
+      Mystery: "blue",
+      Horror: "grey",
+      Thriller: "cyan",
+      SciFi: "green",
+      Historical: "brown",
+      Contemporary: "red",
+      Adventure: "orange"
     };
 
-    books.push(newBook);
+    function addBook() {
+      const input = document.getElementById("bookName");
+      const book = input.value.trim();
 
-    localStorage.setItem("myBooks", JSON.stringify(books));
+      const genre = document.getElementById("genre").value;
+      const status = document.getElementById("status").value;
 
-    input.value = "";
-    displayBooks();
-}
+      if (book === "" || genre === "" || status === "") return;
+
+      const newBook = {
+        name: book,
+        genre: genre,
+        status: status
+      };
+
+      books.push(newBook);
+
+      localStorage.setItem("myBooks", JSON.stringify(books));
+
+      input.value = "";
+
+      displayBooks();
+    }
+
     function displayBooks() {
-    const bookList = document.getElementById("bookList");
-    bookList.innerHTML = "";
+      const tbrList = document.getElementById("tbrList");
+      const readList = document.getElementById("readList");
+      const dnfList = document.getElementById("dnfList");
 
-    books.forEach(function(book) {
+      tbrList.innerHTML = "";
+      readList.innerHTML = "";
+      dnfList.innerHTML = "";
+
+      books.forEach(function(book) {
         const li = document.createElement("li");
 
         li.textContent = book.name + " - " + book.genre;
 
         li.style.backgroundColor = genreColours[book.genre];
 
-        bookList.appendChild(li);
-    });
-}
+        if (["pink", "cyan", "orange"].includes(genreColours[book.genre])) {
+          li.style.color = "black";
+        }
+
+        if (book.status === "TBR" || !book.status) {
+          tbrList.appendChild(li);
+        } else if (book.status === "Read") {
+          readList.appendChild(li);
+        } else if (book.status === "DNF") {
+          dnfList.appendChild(li);
+        }
+      });
+    }
+
     displayBooks();
   </script>
+
 </body>
 </html>
