@@ -95,7 +95,6 @@
   <p>Enter a book name to add it to your list.</p>
 
   <input id="bookName" type="text" placeholder="Enter book name">
-
   <br>
 
   <select id="genre">
@@ -114,6 +113,7 @@
   <select id="status">
     <option value="">Select Status</option>
     <option value="TBR">TBR</option>
+    <option value="Reading">Reading</option>
     <option value="Read">Read</option>
     <option value="DNF">DNF</option>
   </select>
@@ -125,6 +125,11 @@
     <div class="column">
       <h2>TBR</h2>
       <ul id="tbrList"></ul>
+    </div>
+
+    <div class="column">
+      <h2>Reading</h2>
+      <ul id="readingList"></ul>
     </div>
 
     <div class="column">
@@ -185,10 +190,12 @@
     function displayBooks() {
 
       const tbrList = document.getElementById("tbrList");
+      const readingList = document.getElementById("readingList");
       const readList = document.getElementById("readList");
       const dnfList = document.getElementById("dnfList");
 
       tbrList.innerHTML = "";
+      readingList.innerHTML = "";
       readList.innerHTML = "";
       dnfList.innerHTML = "";
 
@@ -222,17 +229,19 @@
           moveButton.textContent = "Move";
 
           moveButton.addEventListener("click", function(event) {
+
             event.stopPropagation();
 
             moveArea.innerHTML = "<p>Move to:</p>";
 
-            ["TBR", "Read", "DNF"].forEach(function(status) {
+            ["TBR", "Reading", "Read", "DNF"].forEach(function(status) {
 
               const button = document.createElement("button");
               button.textContent = status;
               button.style.marginRight = "5px";
 
               button.addEventListener("click", function(event) {
+
                 event.stopPropagation();
 
                 books[index].status = status;
@@ -240,9 +249,11 @@
                 localStorage.setItem("myBooks", JSON.stringify(books));
 
                 displayBooks();
+
               });
 
               moveArea.appendChild(button);
+
             });
 
           });
@@ -254,6 +265,8 @@
 
         if (book.status === "TBR" || !book.status) {
           tbrList.appendChild(li);
+        } else if (book.status === "Reading") {
+          readingList.appendChild(li);
         } else if (book.status === "Read") {
           readList.appendChild(li);
         } else if (book.status === "DNF") {
