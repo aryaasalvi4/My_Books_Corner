@@ -58,8 +58,10 @@
       font-size: 15px;
     }
 
+    /* Shelves arranged vertically */
     .shelves {
       display: flex;
+      flex-direction: column;
       gap: 20px;
       margin-top: 25px;
     }
@@ -85,6 +87,7 @@
 
     .moveArea button {
       margin-top: 5px;
+      margin-right: 5px;
     }
   </style>
 </head>
@@ -238,7 +241,6 @@
 
               const button = document.createElement("button");
               button.textContent = status;
-              button.style.marginRight = "5px";
 
               button.addEventListener("click", function(event) {
 
@@ -258,7 +260,24 @@
 
           });
 
+          const deleteButton = document.createElement("button");
+          deleteButton.textContent = "Delete";
+
+          deleteButton.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            books.splice(index, 1);
+
+            localStorage.setItem("myBooks", JSON.stringify(books));
+
+            displayBooks();
+
+          });
+
           moveArea.appendChild(moveButton);
+          moveArea.appendChild(deleteButton);
+
           li.appendChild(moveArea);
 
         });
